@@ -70,6 +70,7 @@ from open_webui.socket.main import (
 from open_webui.routers import (
     analytics,
     audio,
+    health,
     images,
     ollama,
     openai,
@@ -1477,6 +1478,7 @@ app.include_router(prompts.router, prefix="/api/v1/prompts", tags=["prompts"])
 app.include_router(tools.router, prefix="/api/v1/tools", tags=["tools"])
 app.include_router(skills.router, prefix="/api/v1/skills", tags=["skills"])
 
+app.include_router(health.router, prefix="/api/v1/health", tags=["health"])
 app.include_router(memories.router, prefix="/api/v1/memories", tags=["memories"])
 app.include_router(folders.router, prefix="/api/v1/folders", tags=["folders"])
 app.include_router(groups.router, prefix="/api/v1/groups", tags=["groups"])

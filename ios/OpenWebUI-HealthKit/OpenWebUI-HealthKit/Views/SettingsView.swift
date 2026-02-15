@@ -1,18 +1,23 @@
 import SwiftUI
 
-/// App settings: server config, HealthKit data type selection, and preferences.
+/// App settings with a Claude-like "Connected Apps" toggle for Apple Health.
 struct SettingsView: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var healthKitManager: HealthKitManager
 
+    @State private var syncService: HealthSyncService?
     @State private var editedURL = ""
     @State private var editedToken = ""
     @State private var showingResetAlert = false
+    @State private var showingDisconnectAlert = false
 
     var body: some View {
         NavigationStack {
             Form {
-                // Server Connection
+                // ===== Connected Apps (the main feature) =====
+                connectedAppsSection
+
+                // ===== Server Connection =====
                 Section("Server") {
                     HStack {
                         Text("Status")
@@ -37,40 +42,24 @@ struct SettingsView: View {
                     }
                 }
 
-                // HealthKit Configuration
-                Section("HealthKit") {
-                    HStack {
-                        Text("Authorization")
-                        Spacer()
-                        Text(healthKitManager.isAuthorized ? "Granted" : "Not Granted")
-                            .foregroundStyle(healthKitManager.isAuthorized ? .green : .secondary)
-                    }
+                // ===== Health Data Types (only when connected) =====
+                if appState.healthConnected {
+                    Section {
+                        Stepper("Data period: \(appState.healthContextDays) days",
+                                value: $appState.healthContextDays,
+                                in: 1...90)
 
-                    if !healthKitManager.isAuthorized {
-                        Button("Request Authorization") {
-                            healthKitManager.requestAuthorization()
+                        NavigationLink("Data Types (\(healthKitManager.enabledTypes.count))") {
+                            dataTypeSelectionView
                         }
-                    }
-
-                    NavigationLink("Data Types (\(healthKitManager.enabledTypes.count))") {
-                        dataTypeSelectionView
+                    } header: {
+                        Text("Health Settings")
+                    } footer: {
+                        Text("Choose which metrics are shared and how many days of history to include.")
                     }
                 }
 
-                // Context Injection Settings
-                Section {
-                    Toggle("Auto-inject health context", isOn: $appState.autoInjectHealthContext)
-
-                    Stepper("Period: \(appState.healthContextDays) days",
-                            value: $appState.healthContextDays,
-                            in: 1...90)
-                } header: {
-                    Text("AI Context")
-                } footer: {
-                    Text("When enabled, your health data summary is automatically available to the AI in each chat session.")
-                }
-
-                // About / Reset
+                // ===== Advanced =====
                 Section {
                     Button("Reset Onboarding", role: .destructive) {
                         showingResetAlert = true
@@ -86,11 +75,135 @@ struct SettingsView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This will show the setup flow again. Your server settings will be preserved.")
+                Text("This will show the setup flow again. Your settings will be preserved.")
+            }
+            .alert("Disconnect Apple Health?", isPresented: $showingDisconnectAlert) {
+                Button("Disconnect", role: .destructive) {
+                    disconnectHealth()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Your health data will be removed from the server. You can reconnect at any time.")
+            }
+            .onAppear {
+                if syncService == nil {
+                    syncService = HealthSyncService(appState: appState, healthKitManager: healthKitManager)
+                }
             }
             .task {
                 await appState.checkConnection()
             }
+        }
+    }
+
+    // MARK: - Connected Apps Section (Claude-like)
+
+    private var connectedAppsSection: some View {
+        Section {
+            // Apple Health toggle row
+            HStack(spacing: 14) {
+                // Health icon
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(.red.gradient)
+                        .frame(width: 36, height: 36)
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(.white)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Apple Health")
+                        .font(.body)
+                    if appState.healthConnected {
+                        if let lastSync = syncService?.lastSyncDate {
+                            Text("Last synced \(lastSync, style: .relative) ago")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Connected")
+                                .font(.caption)
+                                .foregroundStyle(.green)
+                        }
+                    } else {
+                        Text("Not connected")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer()
+
+                Toggle("", isOn: Binding(
+                    get: { appState.healthConnected },
+                    set: { newValue in
+                        if newValue {
+                            connectHealth()
+                        } else {
+                            showingDisconnectAlert = true
+                        }
+                    }
+                ))
+                .labelsHidden()
+            }
+            .padding(.vertical, 4)
+
+            // Sync button (when connected)
+            if appState.healthConnected {
+                Button {
+                    Task { await syncService?.sync() }
+                } label: {
+                    HStack {
+                        if syncService?.isSyncing == true {
+                            ProgressView()
+                                .scaleEffect(0.8)
+                                .padding(.trailing, 4)
+                            Text("Syncing...")
+                        } else {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                            Text("Sync Now")
+                        }
+                    }
+                }
+                .disabled(syncService?.isSyncing == true)
+
+                if let error = syncService?.syncError {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            }
+        } header: {
+            Text("Connected Apps")
+        } footer: {
+            if appState.healthConnected {
+                Text("Open WebUI can reference your health and fitness data when you ask health-related questions. Your data is synced only to your self-hosted server. Enable the HealthKit tool in Open WebUI for the LLM to access this data.")
+            } else {
+                Text("Connect Apple Health to let the AI reference your health and fitness data during conversations. All data stays on your private server.")
+            }
+        }
+    }
+
+    // MARK: - Connect / Disconnect
+
+    private func connectHealth() {
+        healthKitManager.requestAuthorization()
+        appState.healthConnected = true
+
+        // Trigger initial sync
+        Task {
+            // Small delay to let HealthKit auth complete
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            await syncService?.sync()
+        }
+    }
+
+    private func disconnectHealth() {
+        appState.healthConnected = false
+
+        // Remove health data from server
+        Task {
+            await syncService?.deleteRemoteData()
         }
     }
 

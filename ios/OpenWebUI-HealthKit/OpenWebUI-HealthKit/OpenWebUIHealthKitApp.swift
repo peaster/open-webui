@@ -11,7 +11,9 @@ struct OpenWebUIHealthKitApp: App {
                 .environmentObject(appState)
                 .environmentObject(healthKitManager)
                 .onAppear {
-                    healthKitManager.requestAuthorization()
+                    if appState.healthConnected {
+                        healthKitManager.requestAuthorization()
+                    }
                 }
         }
     }

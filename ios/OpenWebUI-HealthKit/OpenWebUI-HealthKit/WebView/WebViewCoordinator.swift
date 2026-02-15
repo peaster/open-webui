@@ -224,10 +224,12 @@ struct OpenWebUIView: UIViewRepresentable {
         // MARK: WKNavigationDelegate
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            // Auto-inject health context into the chat if enabled
-            if appState.autoInjectHealthContext {
+            // When health is connected, sync data to server on page load
+            // so the HealthKit tool always has fresh data
+            if appState.healthConnected {
                 Task {
-                    await injectHealthContextOnLoad()
+                    let syncService = HealthSyncService(appState: appState, healthKitManager: healthKitManager)
+                    await syncService.sync()
                 }
             }
         }

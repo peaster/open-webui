@@ -6,8 +6,10 @@ class AppState: ObservableObject {
     @AppStorage("serverURL") var serverURL: String = ""
     @AppStorage("apiToken") var apiToken: String = ""
     @AppStorage("hasCompletedOnboarding") var hasCompletedOnboarding: Bool = false
-    @AppStorage("autoInjectHealthContext") var autoInjectHealthContext: Bool = true
     @AppStorage("healthContextDays") var healthContextDays: Int = 7
+
+    /// The main toggle - like Claude's "Apple Health" connected app switch.
+    @AppStorage("healthConnected") var healthConnected: Bool = false
 
     /// Whether the server connection is configured and reachable.
     @Published var isConnected: Bool = false
