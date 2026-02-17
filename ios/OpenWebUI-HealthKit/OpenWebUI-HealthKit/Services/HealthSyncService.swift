@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Combine
 
 /// Syncs HealthKit data to the Open WebUI server via POST /api/v1/health/sync.

@@ -6,40 +6,163 @@
 	objectVersion = 56;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F60001000001 /* OpenWebUIHealthKitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000001 /* OpenWebUIHealthKitApp.swift */; };
+		A1B2C3D4E5F60001000002 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000002 /* HealthKitManager.swift */; };
+		A1B2C3D4E5F60001000003 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* AppState.swift */; };
+		A1B2C3D4E5F60001000004 /* HealthData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000004 /* HealthData.swift */; };
+		A1B2C3D4E5F60001000005 /* HealthSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000005 /* HealthSyncService.swift */; };
+		A1B2C3D4E5F60001000006 /* OpenWebUIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000006 /* OpenWebUIClient.swift */; };
+		A1B2C3D4E5F60001000007 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000007 /* ContentView.swift */; };
+		A1B2C3D4E5F60001000008 /* HealthDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000008 /* HealthDashboardView.swift */; };
+		A1B2C3D4E5F60001000009 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000009 /* MainTabView.swift */; };
+		A1B2C3D4E5F6000100000A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000A /* OnboardingView.swift */; };
+		A1B2C3D4E5F6000100000B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000B /* SettingsView.swift */; };
+		A1B2C3D4E5F6000100000C /* WebViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000C /* WebViewCoordinator.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F60002000001 /* OpenWebUIHealthKitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenWebUIHealthKitApp.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000002 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000003 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000004 /* HealthData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthData.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000005 /* HealthSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSyncService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000006 /* OpenWebUIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenWebUIClient.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000007 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000008 /* HealthDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDashboardView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000009 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000A /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000C /* WebViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewCoordinator.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000E /* OpenWebUI-HealthKit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "OpenWebUI-HealthKit.entitlements"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000F /* OpenWebUI-HealthKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OpenWebUI-HealthKit.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F60003000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
-		00000000000000000000001 /* OpenWebUI-HealthKit */ = {
+		A1B2C3D4E5F60004000000 = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F60004000001 /* OpenWebUI-HealthKit */,
+				A1B2C3D4E5F60004000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60004000001 /* OpenWebUI-HealthKit */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000001 /* OpenWebUIHealthKitApp.swift */,
+				A1B2C3D4E5F6000200000D /* Info.plist */,
+				A1B2C3D4E5F6000200000E /* OpenWebUI-HealthKit.entitlements */,
+				A1B2C3D4E5F60004000003 /* HealthKit */,
+				A1B2C3D4E5F60004000004 /* Models */,
+				A1B2C3D4E5F60004000005 /* Services */,
+				A1B2C3D4E5F60004000006 /* Views */,
+				A1B2C3D4E5F60004000007 /* WebView */,
 			);
 			path = "OpenWebUI-HealthKit";
 			sourceTree = "<group>";
 		};
-		00000000000000000000002 /* Products */ = {
+		A1B2C3D4E5F60004000002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F6000200000F /* OpenWebUI-HealthKit.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		00000000000000000000000 = {
+		A1B2C3D4E5F60004000003 /* HealthKit */ = {
 			isa = PBXGroup;
 			children = (
-				00000000000000000000001 /* OpenWebUI-HealthKit */,
-				00000000000000000000002 /* Products */,
+				A1B2C3D4E5F60002000002 /* HealthKitManager.swift */,
 			);
+			path = HealthKit;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60004000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000003 /* AppState.swift */,
+				A1B2C3D4E5F60002000004 /* HealthData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60004000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000005 /* HealthSyncService.swift */,
+				A1B2C3D4E5F60002000006 /* OpenWebUIClient.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60004000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000007 /* ContentView.swift */,
+				A1B2C3D4E5F60002000008 /* HealthDashboardView.swift */,
+				A1B2C3D4E5F60002000009 /* MainTabView.swift */,
+				A1B2C3D4E5F6000200000A /* OnboardingView.swift */,
+				A1B2C3D4E5F6000200000B /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60004000007 /* WebView */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000200000C /* WebViewCoordinator.swift */,
+			);
+			path = WebView;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F60005000001 /* OpenWebUI-HealthKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60007000002 /* Build configuration list for PBXNativeTarget "OpenWebUI-HealthKit" */;
+			buildPhases = (
+				A1B2C3D4E5F60006000001 /* Sources */,
+				A1B2C3D4E5F60003000001 /* Frameworks */,
+				A1B2C3D4E5F60006000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "OpenWebUI-HealthKit";
+			productName = "OpenWebUI-HealthKit";
+			productReference = A1B2C3D4E5F6000200000F /* OpenWebUI-HealthKit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
 /* Begin PBXProject section */
-		00000000000000000000003 /* Project object */ = {
+		A1B2C3D4E5F60005000002 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A1B2C3D4E5F60005000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
 			};
-			buildConfigurationList = 00000000000000000000004 /* Build configuration list for PBXProject */;
+			buildConfigurationList = A1B2C3D4E5F60007000001 /* Build configuration list for PBXProject "OpenWebUI-HealthKit" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -47,65 +170,218 @@
 				en,
 				Base,
 			);
-			mainGroup = 00000000000000000000000;
-			productRefGroup = 00000000000000000000002 /* Products */;
+			mainGroup = A1B2C3D4E5F60004000000;
+			productRefGroup = A1B2C3D4E5F60004000002 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				A1B2C3D4E5F60005000001 /* OpenWebUI-HealthKit */,
 			);
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F60006000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F60006000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60001000001 /* OpenWebUIHealthKitApp.swift in Sources */,
+				A1B2C3D4E5F60001000002 /* HealthKitManager.swift in Sources */,
+				A1B2C3D4E5F60001000003 /* AppState.swift in Sources */,
+				A1B2C3D4E5F60001000004 /* HealthData.swift in Sources */,
+				A1B2C3D4E5F60001000005 /* HealthSyncService.swift in Sources */,
+				A1B2C3D4E5F60001000006 /* OpenWebUIClient.swift in Sources */,
+				A1B2C3D4E5F60001000007 /* ContentView.swift in Sources */,
+				A1B2C3D4E5F60001000008 /* HealthDashboardView.swift in Sources */,
+				A1B2C3D4E5F60001000009 /* MainTabView.swift in Sources */,
+				A1B2C3D4E5F6000100000A /* OnboardingView.swift in Sources */,
+				A1B2C3D4E5F6000100000B /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F6000100000C /* WebViewCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
 /* Begin XCBuildConfiguration section */
-		00000000000000000000005 /* Debug */ = {
+		A1B2C3D4E5F60008000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = "OpenWebUI-HealthKit/OpenWebUI-HealthKit.entitlements";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				INFOPLIST_FILE = "OpenWebUI-HealthKit/Info.plist";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.openwebui.healthkit";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.9;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		00000000000000000000006 /* Release */ = {
+		A1B2C3D4E5F60008000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = "OpenWebUI-HealthKit/OpenWebUI-HealthKit.entitlements";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = "OpenWebUI-HealthKit/Info.plist";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.openwebui.healthkit";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F60008000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "OpenWebUI-HealthKit/OpenWebUI-HealthKit.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X36TC4G6D9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "OpenWebUI-HealthKit/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openwebui.healthkit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.9;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60008000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "OpenWebUI-HealthKit/OpenWebUI-HealthKit.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X36TC4G6D9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "OpenWebUI-HealthKit/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openwebui.healthkit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -113,17 +389,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00000000000000000000004 /* Build configuration list for PBXProject */ = {
+		A1B2C3D4E5F60007000001 /* Build configuration list for PBXProject "OpenWebUI-HealthKit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				00000000000000000000005 /* Debug */,
-				00000000000000000000006 /* Release */,
+				A1B2C3D4E5F60008000001 /* Debug */,
+				A1B2C3D4E5F60008000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F60007000002 /* Build configuration list for PBXNativeTarget "OpenWebUI-HealthKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60008000003 /* Debug */,
+				A1B2C3D4E5F60008000004 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
-	rootObject = 00000000000000000000003 /* Project object */;
+	rootObject = A1B2C3D4E5F60005000002 /* Project object */;
 }

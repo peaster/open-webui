@@ -259,7 +259,7 @@ struct OpenWebUIView: UIViewRepresentable {
                 .replacingOccurrences(of: "\n", with: "\\n")
 
             let js = "localStorage.setItem('healthkit_context', '\(escaped)');"
-            webView?.evaluateJavaScript(js)
+            try? await webView?.evaluateJavaScript(js)
         }
     }
 }
