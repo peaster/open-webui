@@ -83,7 +83,7 @@ struct SettingsView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Your health data will be removed from the server. You can reconnect at any time.")
+                Text("Your health data will be cleared from the server. You can reconnect at any time.")
             }
             .onAppear {
                 if syncService == nil {
@@ -92,6 +92,10 @@ struct SettingsView: View {
             }
             .task {
                 await appState.checkConnection()
+                // Auto-discover the tool when settings appear
+                if appState.isConnected {
+                    await syncService?.discoverTool()
+                }
             }
         }
     }
@@ -116,7 +120,11 @@ struct SettingsView: View {
                     Text("Apple Health")
                         .font(.body)
                     if appState.healthConnected {
-                        if let lastSync = syncService?.lastSyncDate {
+                        if syncService?.toolFound == false {
+                            Text("Tool not found on server")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                        } else if let lastSync = syncService?.lastSyncDate {
                             Text("Last synced \(lastSync, style: .relative) ago")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -177,9 +185,13 @@ struct SettingsView: View {
             Text("Connected Apps")
         } footer: {
             if appState.healthConnected {
-                Text("Open WebUI can reference your health and fitness data when you ask health-related questions. Your data is synced only to your self-hosted server. Enable the HealthKit tool in Open WebUI for the LLM to access this data.")
+                if syncService?.toolFound == false {
+                    Text("The HealthKit tool was not found on your Open WebUI server. To set it up:\n1. Go to Workspace > Tools > Create Tool\n2. Paste the healthkit_tool.py contents and save with ID \"healthkit\"\n3. Return here and tap Sync Now")
+                } else {
+                    Text("Open WebUI can reference your health and fitness data when you ask health-related questions. Your data is synced to your tool's UserValves on your server. Enable the HealthKit tool in your chat for the LLM to access this data.")
+                }
             } else {
-                Text("Connect Apple Health to let the AI reference your health and fitness data during conversations. All data stays on your private server.")
+                Text("Connect Apple Health to let the AI reference your health and fitness data during conversations. Requires the HealthKit tool to be installed on your Open WebUI server.")
             }
         }
     }
@@ -201,7 +213,7 @@ struct SettingsView: View {
     private func disconnectHealth() {
         appState.healthConnected = false
 
-        // Remove health data from server
+        // Clear health data on server
         Task {
             await syncService?.deleteRemoteData()
         }
@@ -256,8 +268,15 @@ struct SettingsView: View {
         appState.serverURL = normalized
         appState.apiToken = editedToken.trimmingCharacters(in: .whitespacesAndNewlines)
 
+        // Clear cached tool ID since server changed
+        appState.healthkitToolId = ""
+
         Task {
             await appState.checkConnection()
+            // Re-discover tool on new server
+            if appState.isConnected {
+                await syncService?.discoverTool()
+            }
         }
     }
 

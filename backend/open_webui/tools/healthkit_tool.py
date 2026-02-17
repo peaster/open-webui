@@ -2,7 +2,7 @@
 title: HealthKit
 description: Access the user's Apple HealthKit data (synced from iOS). Provides health metrics like steps, heart rate, sleep, nutrition, and more.
 author: open-webui
-version: 1.0.0
+version: 2.0.0
 """
 
 import json
@@ -18,9 +18,12 @@ class Tools:
     """
     HealthKit tool that gives LLMs on-demand access to the user's health data.
 
-    The iOS companion app syncs HealthKit data to the server via
-    POST /api/v1/health/sync. This tool reads that stored data
-    so the model can reference it when the user asks health questions.
+    The iOS companion app syncs HealthKit data into this tool's UserValves
+    via the standard Open WebUI API:
+        POST /api/v1/tools/id/{id}/valves/user/update
+
+    The tool reads from __user__["valves"].health_data at runtime.
+    No custom backend endpoints or database tables required.
     """
 
     class UserValves(BaseModel):
@@ -28,9 +31,76 @@ class Tools:
             default=True,
             description="Enable HealthKit data access for this user",
         )
+        health_data: dict = Field(
+            default_factory=dict,
+            description="Health data synced from the iOS HealthKit companion app. Do not edit manually.",
+        )
 
     def __init__(self):
         pass
+
+    def _get_health_data(self, __user__: dict) -> Optional[dict]:
+        """Extract health_data from user valves, returning None if empty."""
+        valves = __user__.get("valves") if __user__ else None
+        if not valves:
+            return None
+        if hasattr(valves, "enabled") and not valves.enabled:
+            return None
+        data = valves.health_data if hasattr(valves, "health_data") else None
+        if not data or not isinstance(data, dict) or not data.get("metrics"):
+            return None
+        return data
+
+    def _format_context(self, data: dict) -> str:
+        """Format health data dict into a human-readable text summary."""
+        lines = [
+            "=== HealthKit Data Summary ===",
+            f"Period: Last {data.get('periodDays', '?')} days",
+            "",
+        ]
+
+        metrics = data.get("metrics", [])
+        if not metrics:
+            return ""
+
+        categories: dict[str, list] = {}
+        for metric in metrics:
+            cat = metric.get("category", "Other")
+            categories.setdefault(cat, []).append(metric)
+
+        for category in sorted(categories.keys()):
+            lines.append(f"[{category}]")
+            for m in categories[category]:
+                name = m.get("displayName", m.get("id", "Unknown"))
+                unit = m.get("unit", "")
+                avg = m.get("average")
+                total = m.get("total")
+                latest = m.get("latest")
+                mn = m.get("min")
+                mx = m.get("max")
+
+                if avg is not None:
+                    parts = [f"avg {self._fmt(avg)} {unit}"]
+                    if mn is not None:
+                        parts.append(f"min {self._fmt(mn)} {unit}")
+                    if mx is not None:
+                        parts.append(f"max {self._fmt(mx)} {unit}")
+                    lines.append(f"  {name}: {', '.join(parts)}")
+                elif total is not None:
+                    lines.append(f"  {name}: {self._fmt(total)} {unit} total")
+                elif latest is not None:
+                    lines.append(f"  {name}: {self._fmt(latest)} {unit} (latest)")
+            lines.append("")
+
+        return "\n".join(lines)
+
+    @staticmethod
+    def _fmt(val) -> str:
+        if isinstance(val, float) and val == int(val):
+            return str(int(val))
+        if isinstance(val, float):
+            return f"{val:.1f}"
+        return str(val)
 
     async def get_health_summary(
         self,
@@ -45,17 +115,16 @@ class Tools:
                  vitals, sleep, and nutrition data.
         """
         try:
-            user_valves = __user__.get("valves") if __user__ else None
-            if user_valves and hasattr(user_valves, "enabled") and not user_valves.enabled:
-                return json.dumps({"error": "HealthKit access is disabled by user preference."})
+            data = self._get_health_data(__user__)
+            if data is None:
+                valves = __user__.get("valves") if __user__ else None
+                if valves and hasattr(valves, "enabled") and not valves.enabled:
+                    return json.dumps({"error": "HealthKit access is disabled by user preference."})
+                return json.dumps({
+                    "error": "No health data available. The user needs to sync their HealthKit data from the iOS companion app first."
+                })
 
-            from open_webui.models.health import HealthStore
-
-            user_id = __user__.get("id") if __user__ else None
-            if not user_id:
-                return json.dumps({"error": "User not identified."})
-
-            context = HealthStore.get_health_context_string(user_id)
+            context = self._format_context(data)
             if not context:
                 return json.dumps({
                     "error": "No health data available. The user needs to sync their HealthKit data from the iOS companion app first."
@@ -85,27 +154,18 @@ class Tools:
         :return: JSON with the requested metric's values
         """
         try:
-            user_valves = __user__.get("valves") if __user__ else None
-            if user_valves and hasattr(user_valves, "enabled") and not user_valves.enabled:
-                return json.dumps({"error": "HealthKit access is disabled by user preference."})
-
-            from open_webui.models.health import HealthStore
-
-            user_id = __user__.get("id") if __user__ else None
-            if not user_id:
-                return json.dumps({"error": "User not identified."})
-
-            health = HealthStore.get_health_data_by_user_id(user_id)
-            if not health or not health.data:
+            data = self._get_health_data(__user__)
+            if data is None:
+                valves = __user__.get("valves") if __user__ else None
+                if valves and hasattr(valves, "enabled") and not valves.enabled:
+                    return json.dumps({"error": "HealthKit access is disabled by user preference."})
                 return json.dumps({
                     "error": "No health data available. The user needs to sync from the iOS app."
                 })
 
-            # Search metrics by name (fuzzy match)
-            metrics = health.data.get("metrics", [])
+            metrics = data.get("metrics", [])
             query = metric_name.lower().strip()
 
-            # Build a mapping of common aliases
             aliases = {
                 "steps": ["step"],
                 "heart rate": ["heartrate", "hr", "pulse", "bpm"],
@@ -134,12 +194,10 @@ class Tools:
                 name = m.get("displayName", "").lower()
                 mid = m.get("id", "").lower()
 
-                # Direct match
                 if query in name or query in mid:
                     matched.append(m)
                     continue
 
-                # Alias match
                 for canonical, alts in aliases.items():
                     if query == canonical or query in alts:
                         if canonical in name or any(a in name for a in alts):
@@ -156,8 +214,7 @@ class Tools:
 
             result = {
                 "metrics": matched,
-                "period_days": health.data.get("periodDays"),
-                "last_synced": health.updated_at,
+                "period_days": data.get("periodDays"),
             }
             return json.dumps(result, ensure_ascii=False, default=str)
 
@@ -176,19 +233,13 @@ class Tools:
         :return: JSON list of available metric names and categories
         """
         try:
-            from open_webui.models.health import HealthStore
-
-            user_id = __user__.get("id") if __user__ else None
-            if not user_id:
-                return json.dumps({"error": "User not identified."})
-
-            health = HealthStore.get_health_data_by_user_id(user_id)
-            if not health or not health.data:
+            data = self._get_health_data(__user__)
+            if data is None:
                 return json.dumps({
                     "error": "No health data available. The user needs to sync from the iOS app."
                 })
 
-            metrics = health.data.get("metrics", [])
+            metrics = data.get("metrics", [])
             summary = []
             for m in metrics:
                 summary.append({
@@ -200,7 +251,7 @@ class Tools:
             return json.dumps({
                 "available_metrics": summary,
                 "total_count": len(summary),
-                "period_days": health.data.get("periodDays"),
+                "period_days": data.get("periodDays"),
             }, ensure_ascii=False)
 
         except Exception as e:

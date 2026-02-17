@@ -8,6 +8,9 @@ class AppState: ObservableObject {
     @AppStorage("hasCompletedOnboarding") var hasCompletedOnboarding: Bool = false
     @AppStorage("healthContextDays") var healthContextDays: Int = 7
 
+    /// Cached tool ID discovered from the server's tool list.
+    @AppStorage("healthkitToolId") var healthkitToolId: String = ""
+
     /// The main toggle - like Claude's "Apple Health" connected app switch.
     @AppStorage("healthConnected") var healthConnected: Bool = false
 
